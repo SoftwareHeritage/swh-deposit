@@ -594,9 +594,8 @@ class APIBase(APIConfig, APIView, metaclass=ABCMeta):
             "application/x-tar": None,  # or x-tar
             "application/atom+xml": None,
         }
-        for key, value in request.FILES.items():
-            fh = value
-            content_type = fh.content_type
+        for fh in request.FILES.values():
+            content_type = getattr(fh, "content_type", "")
             if content_type in content_types_present:
                 raise DepositError(
                     ERROR_CONTENT,
