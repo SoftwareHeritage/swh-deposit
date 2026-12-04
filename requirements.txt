@@ -4,5 +4,4 @@
 click
 iso8601
 requests
-sentry-sdk
 xmlschema >= 4.0.1
